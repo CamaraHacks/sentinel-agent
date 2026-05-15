@@ -1,0 +1,46 @@
+print('=== snapshot do sistema ===')
+
+
+def read_stat(stat = '/proc/stat'):
+    with open(stat, 'r') as file:
+        line = file.readline()
+    vals =[int(x) for x in line.split()[1::]]
+    return {
+        'CPU:'
+        'user': vals[0],
+        'system': vals[2],
+        'idle': round(vals[3]/sum(vals)*100,2),
+        'iowait': vals[4]
+        }
+
+def read_loadavg(loadavg='/proc/loadavg'):
+    with open(loadavg, 'r')as file:
+        line = file.readline()
+    lista = line.split()
+    return {'1min': float(lista[0]), '5min': float(lista[1]), '15min': float(lista[2])}
+
+
+def read_meminfo(meminfo = '/proc/meminfo'):
+    with open(meminfo, 'r') as file:
+        lines = file.readlines()
+        vals = {line.split(':')[0].strip() : int(line.split()[1].strip()) for line in lines}
+        return vals
+
+
+#    return {
+#        'Memória: vals'
+#         'Total':
+#         'Free':
+#        'Available':
+#       }
+#
+#
+def read_uptime(uptime = '/proc/uptime'):
+    with open(uptime, 'r') as file:
+        line = file.readline()
+        uptime = line.split()
+        return uptime
+
+
+read_stat()
+
